@@ -286,13 +286,13 @@ export const FeedPage: React.FC = () => {
 
       {/* Posts List */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="flex flex-col gap-6">
           <PostSkeleton />
           <PostSkeleton />
           <PostSkeleton />
         </div>
       ) : filteredPosts.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+        <div className="flex flex-col gap-6">
           {filteredPosts.map(post => {
             const isLiked = likedPostsMap[post.id] || false;
             const isBookmarked = bookmarkedPostsMap[post.id] || false;
@@ -322,7 +322,7 @@ export const FeedPage: React.FC = () => {
                           {post.user?.full_name}
                         </h4>
                       </Link>
-                      <p className="text-[9px] text-gray-400 dark:text-gray-550 truncate capitalize">
+                      <p className="text-[10px] text-gray-400 dark:text-gray-550 truncate capitalize">
                         {post.user?.role === 'teacher' ? 'Faculty • ' : ''}{post.user?.department || 'Student'} • {new Date(post.created_at).toLocaleDateString()}
                       </p>
                     </div>
@@ -339,7 +339,7 @@ export const FeedPage: React.FC = () => {
                       <img
                         src={post.image_url}
                         alt="Post preview attachment"
-                        className="w-full h-auto max-h-60 object-cover"
+                        className="w-full h-auto max-h-[480px] object-cover"
                       />
                     </div>
                   )}
